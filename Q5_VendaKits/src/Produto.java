@@ -1,4 +1,4 @@
-public class Produto {
+public class Produto implements ComponenteDVenda {
     private int id;
     private String nome;
     private double preco;
@@ -13,12 +13,13 @@ public class Produto {
         return id;
     }
 
+    @Override
     public String getNome() {
         return nome;
     }
 
+    @Override
     public double getPreco() {
         return preco;
     }
-
 }

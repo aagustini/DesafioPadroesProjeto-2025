@@ -1,14 +1,14 @@
 public class ItemDeVenda {
-    private Produto produto;
+    private ComponenteDVenda componente;
     private int quantidade;
 
-    public ItemDeVenda(Produto produto, int quantidade) {
-        this.produto = produto;
+    public ItemDeVenda(ComponenteDVenda componente, int quantidade) {
+        this.componente = componente;
         this.quantidade = quantidade;
     }
 
-    public Produto getProduto() {
-        return produto;
+    public ComponenteDVenda getComponente() {
+        return componente;
     }
 
     public int getQuantidade() {
@@ -16,12 +16,11 @@ public class ItemDeVenda {
     }
 
     public double getSubTotal() {
-        return produto.getPreco() * quantidade;
+        return componente.getPreco() * quantidade;
     }
 
     @Override
     public String toString() {
-        return String.format("%d %s %d x %.2f = %.2f%n",produto.getId(), produto.getNome(), quantidade, produto.getPreco(), getSubTotal());
+        return String.format("%s %d x %.2f = %.2f%n", componente.getNome(), quantidade, componente.getPreco(), getSubTotal());
     }
-            
 }

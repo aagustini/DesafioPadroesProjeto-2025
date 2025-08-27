@@ -4,9 +4,8 @@ public class App {
     public static void main(String[] args) throws Exception {
         var dados = new FonteDeDados();
 
-        // Apenas cria os visualizadores, que se registram automaticamente
-        var cm = new VisualizadorDeMedia(dados);
-        var cs = new VisualizadorDeSomatorio(dados);
+        var VisaoMedia = new VisualizadorDeMedia(dados);
+        var VisaoSomatorio = new VisualizadorDeSomatorio(dados);
 
         Scanner s = new Scanner(System.in);
         int valor = 0;

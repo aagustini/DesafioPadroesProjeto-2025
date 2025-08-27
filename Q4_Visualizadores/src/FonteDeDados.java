@@ -3,40 +3,40 @@ import java.util.LinkedList;
 import java.util.List;
 
 public class FonteDeDados {
-    private List<Integer> lst;
-    private List<Observer> observadores; // Lista de observadores
+    private List<Integer> FonteDados;
+    private List<Observer> Observadores; // Lista de observadores
 
     public FonteDeDados() {
-        lst = new LinkedList<>();
-        observadores = new ArrayList<>();
+        FonteDados = new LinkedList<>();
+        Observadores = new ArrayList<>();
     }
 
     public void add(Integer value) {
         if (value < 0) throw new IllegalArgumentException("Valor invalido");
-        lst.add(value);
-        notificarObservadores(); // Notifica todos os observadores
+        FonteDados.add(value);
+        notificarObservadores(); 
     }
 
     public int quantidade() {
-        return lst.size();
+        return FonteDados.size();
     }
 
     public List<Integer> getValores() {
-        return new ArrayList<>(lst);
+        return new ArrayList<>(FonteDados);
     }
 
     // Métodos para gerenciar observadores
     public void adicionarObservador(Observer observer) {
-        observadores.add(observer);
+        Observadores.add(observer);
     }
 
     public void removerObservador(Observer observer) {
-        observadores.remove(observer);
+        Observadores.remove(observer);
     }
 
     // Método para notificar todos os observadores
     private void notificarObservadores() {
-        for (Observer observer : observadores) {
+        for (Observer observer : Observadores) {
             observer.atualizar();
         }
     }
