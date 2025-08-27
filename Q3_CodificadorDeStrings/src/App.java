@@ -2,10 +2,8 @@ public class App {
     public static void main(String[] args) throws Exception {
         Codificador cod = new Codificador();
 
-        // Cria logger básico no console
         Logger logger = new ConsoleLogger();
 
-        // Adiciona diferentes níveis com Decorator
         Logger infoLogger = new InfoLogger(logger);
         Logger warningLogger = new WarningLogger(logger);
         Logger errorLogger = new ErrorLogger(logger);
