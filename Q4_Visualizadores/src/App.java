@@ -3,23 +3,26 @@ import java.util.Scanner;
 public class App {
     public static void main(String[] args) throws Exception {
         var dados = new FonteDeDados();
-        var cm = new VisualizadorDeMedia(dados.getValores());
-        var cs = new VisualizadorDeSomatorio(dados.getValores());
+
+        // Apenas cria os visualizadores, que se registram automaticamente
+        var cm = new VisualizadorDeMedia(dados);
+        var cs = new VisualizadorDeSomatorio(dados);
 
         Scanner s = new Scanner(System.in);
         int valor = 0;
-        while(true){
-            System.out.println("\nEntre um valor positivo maior que zero (0=fim):");
-            valor = Integer.parseInt(s.nextLine());
-            if (valor == 0){
-                break;
+        while (true) {
+            System.out.println("\nEntre um valor positivo maior que zero (? > 0):");
+            try {
+                valor = Integer.parseInt(s.nextLine());
+                if (valor == 0) {
+                    break;
+                }
+                dados.add(valor); // Apenas adiciona o valor; a notificação ocorre "automaticamente"
+            } catch (NumberFormatException e) {
+                System.out.println("Entrada inválida. Por favor, digite um número.");
             }
-            dados.add(valor);
-            cs.acrescentaValor(valor);
-            cm.acrescentaValor(valor);
-            cs.exibeSomatorio();
-            cm.exibeMedia();
         }
         System.out.println("Fim");
+        s.close();
     }
 }
